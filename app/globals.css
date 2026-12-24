@@ -4842,3 +4842,102 @@ textarea:focus {
     margin-bottom: 16px;
   }
 }
+
+
+/* Ajustements ciblés du responsive mobile — décembre 2026 */
+@media (max-width: 650px) {
+  /* Rendre le texte du hero plus lisible et limiter sa hauteur. */
+  .hero h1 {
+    max-width: 18ch;
+    font-size: clamp(2.05rem, 7.6vw, 2.55rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-inner {
+    padding-top: 26px;
+    padding-bottom: 72px;
+  }
+
+  .hero-company {
+    max-width: 30ch;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .hero-sub {
+    max-width: 36ch;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* Présentation Naval Tecno Sud : cartes plus aérées et lisibles. */
+  #naval-tecno-sud .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  #naval-tecno-sud .process-grid > div {
+    padding-top: 18px;
+  }
+
+  #naval-tecno-sud .process-grid h3 {
+    margin: 12px 0 8px;
+    font-size: 1.15rem;
+  }
+
+  #naval-tecno-sud .process-grid p {
+    margin-bottom: 8px;
+    line-height: 1.65;
+  }
+
+  #naval-tecno-sud .text-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  #naval-tecno-sud .text-links .text-link {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: flex-start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 10px 0;
+    line-height: 1.5;
+  }
+
+  #naval-tecno-sud .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  #naval-tecno-sud .hero-buttons .btn {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+
+  #naval-tecno-sud > p {
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  #naval-tecno-sud .text-links .text-link {
+    font-size: 0.88rem;
+  }
+}
