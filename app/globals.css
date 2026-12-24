@@ -5004,3 +5004,45 @@ textarea:focus {
     margin-top: 0 !important;
   }
 }
+
+
+/* Rééquilibrage du hero desktop : le texte CMS ne doit pas repousser les CTA. */
+@media (min-width: 651px) {
+  .hero-sub {
+    width: min(100%, 680px);
+    max-width: 680px;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+
+  .hero-description {
+    display: block;
+    max-width: 680px;
+    margin-top: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: #d1dae1;
+  }
+
+  .hero-actions {
+    position: relative;
+    z-index: 2;
+    margin-top: 18px;
+    clear: both;
+  }
+
+  .hero-actions .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero-actions .hero-partner {
+    display: inline-flex;
+    margin-top: 14px;
+    visibility: visible;
+    opacity: 1;
+  }
+}
