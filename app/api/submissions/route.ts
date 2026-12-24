@@ -135,6 +135,72 @@ export async function POST(r: Request) {
       ],
       "write",
     );
+
+    // Les notifications restent secondaires : une panne email ne doit pas
+    // annuler une demande déjà enregistrée dans la base.
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.MAIL_FROM;
+    const adminEmail = process.env.ADMIN_EMAIL;
+    if (apiKey && from) {
+      const escapeHtml = (value: string) =>
+        value.replace(/[&<>"']/g, (char) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!,
+        );
+      const labels: Record<string, string> = {
+        quote: "Demande de soumission",
+        career: "Candidature",
+        partner: "Proposition de partenariat",
+        contact: "Message de contact",
+      };
+      const summary = Object.entries(data)
+        .map(([key, value]) => `<p><strong>${escapeHtml(key)} :</strong> ${escapeHtml(value)}</p>`)
+        .join("");
+      const sendEmail = async (payload: {
+        to: string[];
+        subject: string;
+        html: string;
+        reply_to?: string;
+      }) => {
+        const response = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ from, ...payload }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(`Resend ${response.status}: ${detail.slice(0, 500)}`);
+        }
+      };
+      const notifications: Promise<void>[] = [];
+      if (adminEmail) {
+        notifications.push(
+          sendEmail({
+            to: [adminEmail],
+            subject: `LMHI Canada — ${labels[kind] || "Nouvelle demande"}`,
+            reply_to: data.email,
+            html: `<h2>Nouvelle demande reçue sur LMHI Canada</h2><p><strong>Type :</strong> ${labels[kind] || escapeHtml(kind)}</p><p><strong>Référence :</strong> ${escapeHtml(id)}</p>${summary}<p>Consultez l’espace d’administration pour traiter cette demande et ses pièces jointes.</p>`,
+          }),
+        );
+      }
+      notifications.push(
+        sendEmail({
+          to: [data.email],
+          subject: "LMHI Canada — confirmation de réception",
+          html: `<h2>Nous avons bien reçu votre demande.</h2><p>Merci d’avoir contacté LMHI Canada. Votre demande a été enregistrée et sera examinée par notre équipe.</p><p><strong>Référence :</strong> ${escapeHtml(id)}</p><p>Ce message confirme uniquement la réception de votre demande, pas l’acceptation d’un devis ou d’un partenariat.</p><p>LMHI Canada</p>`,
+        }),
+      );
+      const results = await Promise.allSettled(notifications);
+      for (const result of results) {
+        if (result.status === "rejected")
+          console.error("Submission email notification failed", result.reason);
+      }
+    } else {
+      console.warn("Submission saved; email notifications are not configured.");
+    }
     return Response.json({ id }, { status: 201 });
   } catch (e) {
     console.error("Submission failed", e);
