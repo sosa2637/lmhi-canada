@@ -170,6 +170,12 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
     defaultSettings[en ? "aboutEn" : "aboutFr"]!;
 
+  // Sépare le titre de la description longue saisie dans le CMS.
+  const heroText = (settings[en ? "heroEn" : "heroFr"] || "").trim();
+  const heroMatch = heroText.match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)$/);
+  const heroTitle = heroMatch?.[1] || heroText;
+  const heroDescription = heroMatch?.[2]?.trim() || "";
+
   return (
 
     <>
@@ -460,7 +466,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
                 <h1>
 
-                  {settings[en ? "heroEn" : "heroFr"] || (
+                  {heroTitle || (
 
                     <>
 
@@ -527,6 +533,16 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                   </a>
 
                 </div>
+
+                {heroDescription && (
+
+                  <p className="hero-description">
+
+                    {heroDescription}
+
+                  </p>
+
+                )}
 
               </div>
 
@@ -1896,7 +1912,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
                 {settings.jobs?.length ? (
 
-                  <div className="job-grid">
+                  <div className="job-grid partner-equipment-grid">
 
                     {settings.jobs.map((job) => (
 
@@ -1992,7 +2008,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
             {route === "partenaires" && (
               <section className="section wrap">
-                <div className="values-section">
+                <div className="values-section naval-partner-panel">
                   <p className="eyebrow">
                     {t("PARTENAIRE RÉFÉRENCÉ AU CANADA", "CANADIAN DISTRIBUTION PARTNER")}
                   </p>
@@ -2015,7 +2031,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                     )}
                   </p>
                   <div className="job-grid">
-                    <article className="job">
+                    <article className="job partner-equipment-card">
                       <Anchor size={24} />
                       <h3>{t("Supports et berceaux nautiques", "Boat stands and cradles")}</h3>
                       <p>{t("Tréteaux, bers et berceaux fixes, réglables ou transportables pour différentes catégories d’embarcations.", "Fixed, adjustable and transportable stands and cradles for different types of vessels.")}</p>
@@ -2046,8 +2062,8 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                     <a className="text-link" href="https://www.navaltecnosud.it/fr/nos-distributeurs/" target="_blank" rel="noreferrer">
                       {t("Voir l’annuaire officiel des distributeurs", "View the official distributor directory")}
                     </a>
-                    <a className="text-link" href="https://www.navaltecnosud.it/" target="_blank" rel="noreferrer">
-                      {t("Découvrir Naval Tecno Sud", "Explore Naval Tecno Sud")}
+                    <a className="text-link" href="/Catalogo_2026_Navaltecnosud.pdf" target="_blank" rel="noreferrer">
+                      {t("Télécharger le catalogue 2026", "Download the 2026 catalogue")}
                     </a>
                     <a className="text-link" href={href("contact")}>
                       {t("Contacter LMHI Canada", "Contact LMHI Canada")}
