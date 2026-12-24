@@ -4757,3 +4757,88 @@ textarea:focus {
   color: var(--body);
   font-size: 0.84rem;
 }
+
+
+/* Ajustements mobile — réduire la hauteur du premier écran sans toucher au desktop. */
+@media (max-width: 650px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-inner {
+    padding-top: 30px;
+    padding-bottom: 82px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 14px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-company {
+    margin-bottom: 17px;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 9.3vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin-bottom: 17px;
+  }
+
+  .hero-sub {
+    max-width: 34ch;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 19px;
+  }
+
+  .hero-actions {
+    padding: 12px;
+  }
+
+  .hero-buttons {
+    gap: 8px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 14px;
+  }
+
+  .hero-partner {
+    margin-top: 11px;
+  }
+
+  .hero-bottom {
+    min-height: 48px;
+  }
+
+  .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .divisions-section {
+    padding-top: 48px;
+    padding-bottom: 34px;
+  }
+
+  .page-hero .wrap {
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.4rem, 9.3vw, 3.25rem);
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+}
