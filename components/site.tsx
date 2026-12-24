@@ -1678,7 +1678,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                     {t("Découvrir les équipements", "Explore the equipment")}
                     <Plus size={17} />
                   </a>
-                  <a className="btn pale" href="/documents/Catalogo_2026_Navaltecnosud.pdf" target="_blank" rel="noreferrer">
+                  <a className="btn pale" href="/Catalogo_2026_Navaltecnosud.pdf" target="_blank" rel="noreferrer">
                     <FileText size={18} />
                     {t("Télécharger le catalogue 2026", "Download the 2026 catalogue")}
                   </a>
