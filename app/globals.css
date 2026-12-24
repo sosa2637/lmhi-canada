@@ -5046,3 +5046,36 @@ textarea:focus {
     opacity: 1;
   }
 }
+
+
+/* Liens Naval Tecno Sud : espacement cohérent sur desktop et mobile. */
+.text-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.text-links > a,
+.text-links > a.text-link {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 651px) {
+  .text-links {
+    gap: 14px;
+  }
+
+  .text-links > a,
+  .text-links > a.text-link {
+    padding: 8px 0 10px;
+  }
+}
