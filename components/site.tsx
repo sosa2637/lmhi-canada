@@ -2062,8 +2062,8 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                     <a className="text-link" href="https://www.navaltecnosud.it/fr/nos-distributeurs/" target="_blank" rel="noreferrer">
                       {t("Voir l’annuaire officiel des distributeurs", "View the official distributor directory")}
                     </a>
-                    <a className="text-link" href="https://www.navaltecnosud.it/" target="_blank" rel="noreferrer">
-                      {t("Découvrir Naval Tecno Sud", "Explore Naval Tecno Sud")}
+                    <a className="text-link" href="/Catalogo_2026_Navaltecnosud.pdf" target="_blank" rel="noreferrer">
+                      {t("Télécharger le catalogue 2026", "Download the 2026 catalogue")}
                     </a>
                     <a className="text-link" href={href("contact")}>
                       {t("Contacter LMHI Canada", "Contact LMHI Canada")}
