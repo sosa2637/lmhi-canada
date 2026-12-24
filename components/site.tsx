@@ -1640,6 +1640,61 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
             )}
 
+            {route === "maritime" && (
+              <section className="section wrap" id="naval-tecno-sud">
+                <div className="section-head">
+                  <div>
+                    <p className="eyebrow">
+                      {t("PARTENAIRE ÉQUIPEMENTS", "EQUIPMENT PARTNER")}
+                    </p>
+                    <h2>
+                      {t("Naval Tecno Sud", "Naval Tecno Sud")}
+                    </h2>
+                  </div>
+                  <p>
+                    {t(
+                      "Des équipements spécialisés pour le calage, le stockage et la manutention des bateaux.",
+                      "Specialized equipment for boat support, storage and handling.",
+                    )}
+                  </p>
+                </div>
+                <div className="process-grid">
+                  {[
+                    [t("Berceaux et supports", "Boat stands and supports"), t("Solutions de calage et de maintien pour bateaux.", "Cradles and support solutions for boats.")],
+                    [t("Racks de stockage à sec", "Dry storage racks"), t("Systèmes de rangement et de stockage à terre.", "Storage systems for boats on land.")],
+                    [t("Palonniers de levage", "Lifting spreaders"), t("Équipements destinés aux opérations de levage.", "Equipment designed for lifting operations.")],
+                    [t("Remorques de manutention", "Handling trailers"), t("Solutions pour déplacer les bateaux dans les installations.", "Solutions for moving boats around facilities.")],
+                    [t("Passerelles et plateformes", "Walkways and platforms"), t("Accès et plateformes adaptés aux environnements maritimes.", "Access walkways and platforms for marine environments.")],
+                  ].map(([name, description], k) => (
+                    <div key={k}>
+                      <span>0{k + 1}</span>
+                      <h3>{name}</h3>
+                      <p>{description}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="hero-buttons" style={{ marginTop: "2rem", flexWrap: "wrap" }}>
+                  <a className="btn red" href="https://www.navaltecnosud.it/" target="_blank" rel="noreferrer">
+                    {t("Découvrir les équipements", "Explore the equipment")}
+                    <Plus size={17} />
+                  </a>
+                  <a className="btn pale" href="/documents/Catalogo_2026_Navaltecnosud.pdf" target="_blank" rel="noreferrer">
+                    <FileText size={18} />
+                    {t("Télécharger le catalogue 2026", "Download the 2026 catalogue")}
+                  </a>
+                  <a className="btn outline" href={href("soumission") + "?service=" + encodeURIComponent(t("Équipements Naval Tecno Sud", "Naval Tecno Sud equipment"))}>
+                    {t("Demander une soumission", "Request a quote")}
+                  </a>
+                </div>
+                <p className="secondary" style={{ marginTop: "1rem" }}>
+                  {t(
+                    "Les caractéristiques, la disponibilité et les conditions de fourniture sont à confirmer selon votre projet.",
+                    "Specifications, availability and supply terms are to be confirmed for each project.",
+                  )}
+                </p>
+              </section>
+            )}
+
             <section className="section wrap process">
 
               <p className="eyebrow">
