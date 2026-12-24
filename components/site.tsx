@@ -506,18 +506,6 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
                   )}
 
-                  {heroDescription && (
-
-                    <>
-
-                      <br />
-
-                      <span className="hero-description">{heroDescription}</span>
-
-                    </>
-
-                  )}
-
                 </p>
 
                 <div className="hero-actions glass-panel">
@@ -545,6 +533,16 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                   </a>
 
                 </div>
+
+                {heroDescription && (
+
+                  <p className="hero-description">
+
+                    {heroDescription}
+
+                  </p>
+
+                )}
 
               </div>
 
