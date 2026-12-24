@@ -198,6 +198,9 @@ export default function RequestForm({
                 <option value="">
                   {t("Choisir une division", "Select a division")}
                 </option>
+                <option value={t("Équipements Naval Tecno Sud", "Naval Tecno Sud equipment")}>
+                  {t("Équipements Naval Tecno Sud", "Naval Tecno Sud equipment")}
+                </option>
                 {divisions.map((d) => (
                   <option key={d.slug}>{d.name[en ? 1 : 0]}</option>
                 ))}
