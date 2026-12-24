@@ -4972,3 +4972,35 @@ textarea:focus {
     margin-bottom: 22px;
   }
 }
+
+
+/* Correctif global mobile pour la section équipements Naval Tecno Sud. */
+@media (max-width: 650px) {
+  .text-links {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin: 24px 0 0 !important;
+  }
+
+  .text-links > a,
+  .text-links > a.text-link {
+    display: block !important;
+    float: none !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 0 13px !important;
+    white-space: normal !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .text-links > a + a {
+    margin-top: 0 !important;
+  }
+}
