@@ -170,6 +170,12 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
     defaultSettings[en ? "aboutEn" : "aboutFr"]!;
 
+  // Sépare le titre de la description longue saisie dans le CMS.
+  const heroText = (settings[en ? "heroEn" : "heroFr"] || "").trim();
+  const heroMatch = heroText.match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)$/);
+  const heroTitle = heroMatch?.[1] || heroText;
+  const heroDescription = heroMatch?.[2]?.trim() || "";
+
   return (
 
     <>
@@ -460,7 +466,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
                 <h1>
 
-                  {settings[en ? "heroEn" : "heroFr"] || (
+                  {heroTitle || (
 
                     <>
 
@@ -497,6 +503,18 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                     "Basés à Québec. Au service de projets partout au Canada.",
 
                     "Based in Québec City. Supporting projects across Canada.",
+
+                  )}
+
+                  {heroDescription && (
+
+                    <>
+
+                      <br />
+
+                      <span className="hero-description">{heroDescription}</span>
+
+                    </>
 
                   )}
 
