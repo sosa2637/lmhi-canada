@@ -1912,7 +1912,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
                 {settings.jobs?.length ? (
 
-                  <div className="job-grid">
+                  <div className="job-grid partner-equipment-grid">
 
                     {settings.jobs.map((job) => (
 
@@ -2008,7 +2008,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
             {route === "partenaires" && (
               <section className="section wrap">
-                <div className="values-section">
+                <div className="values-section naval-partner-panel">
                   <p className="eyebrow">
                     {t("PARTENAIRE RÉFÉRENCÉ AU CANADA", "CANADIAN DISTRIBUTION PARTNER")}
                   </p>
@@ -2031,7 +2031,7 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                     )}
                   </p>
                   <div className="job-grid">
-                    <article className="job">
+                    <article className="job partner-equipment-card">
                       <Anchor size={24} />
                       <h3>{t("Supports et berceaux nautiques", "Boat stands and cradles")}</h3>
                       <p>{t("Tréteaux, bers et berceaux fixes, réglables ou transportables pour différentes catégories d’embarcations.", "Fixed, adjustable and transportable stands and cradles for different types of vessels.")}</p>
