@@ -1930,6 +1930,73 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
 
             )}
 
+            {route === "partenaires" && (
+              <section className="section wrap">
+                <div className="values-section">
+                  <p className="eyebrow">
+                    {t("PARTENAIRE RÉFÉRENCÉ AU CANADA", "CANADIAN DISTRIBUTION PARTNER")}
+                  </p>
+                  <h2>
+                    {t(
+                      "Naval Tecno Sud : des équipements conçus pour les chantiers navals.",
+                      "Naval Tecno Sud: equipment designed for boatyards.",
+                    )}
+                  </h2>
+                  <p>
+                    {t(
+                      "Longla Marine & Heavy Industries Canada (LMHI Canada) figure dans la liste officielle des distributeurs de Naval Tecno Sud pour le Canada. Sous la direction de son président-fondateur, Joe Pharleys Longla Pafoule, LMHI Canada constitue un point de contact au Canada pour les professionnels qui souhaitent découvrir les solutions du fabricant italien.",
+                      "Longla Marine & Heavy Industries Canada (LMHI Canada) is listed in Naval Tecno Sud’s official distributor directory for Canada. Led by its President and Founder, Joe Pharleys Longla Pafoule, LMHI Canada is a Canadian point of contact for professionals interested in the Italian manufacturer’s solutions.",
+                    )}
+                  </p>
+                  <p>
+                    {t(
+                      "Naval Tecno Sud conçoit des équipements destinés aux chantiers navals, marinas et ports à sec. Sa gamme comprend des systèmes de soutien et de calage des bateaux, des solutions de stockage à sec, des équipements de manutention et de levage ainsi que des infrastructures d’accès et de maintenance.",
+                      "Naval Tecno Sud designs equipment for boatyards, marinas and dry-stack facilities. Its range includes boat support and blocking systems, dry-storage solutions, handling and lifting equipment, as well as access and maintenance infrastructure.",
+                    )}
+                  </p>
+                  <div className="job-grid">
+                    <article className="job">
+                      <Anchor size={24} />
+                      <h3>{t("Supports et berceaux nautiques", "Boat stands and cradles")}</h3>
+                      <p>{t("Tréteaux, bers et berceaux fixes, réglables ou transportables pour différentes catégories d’embarcations.", "Fixed, adjustable and transportable stands and cradles for different types of vessels.")}</p>
+                    </article>
+                    <article className="job">
+                      <Factory size={24} />
+                      <h3>{t("Stockage à sec", "Dry boat storage")}</h3>
+                      <p>{t("Râteliers et structures de stockage multiniveaux destinés aux marinas et ports à sec.", "Racks and multi-level storage structures for marinas and dry-stack facilities.")}</p>
+                    </article>
+                    <article className="job">
+                      <Truck size={24} />
+                      <h3>{t("Manutention et levage", "Handling and lifting")}</h3>
+                      <p>{t("Chariots, remorques, berceaux mobiles et palonniers pour les opérations de déplacement et de manutention.", "Trolleys, trailers, mobile cradles and lifting spreader beams for vessel handling and movement.")}</p>
+                    </article>
+                    <article className="job">
+                      <Construction size={24} />
+                      <h3>{t("Infrastructures de chantier", "Boatyard infrastructure")}</h3>
+                      <p>{t("Passerelles, plateformes et abris destinés aux activités de maintenance et de peinture.", "Gangways, platforms and shelters for maintenance and painting operations.")}</p>
+                    </article>
+                  </div>
+                  <p>
+                    {t(
+                      "Cette représentation complète les activités de LMHI Canada en soudage industriel, fabrication métallique et maintenance. Les besoins sont étudiés selon le type d’embarcation, les charges, les dimensions et les conditions d’utilisation. Les caractéristiques, disponibilités, certifications et conditions commerciales sont à confirmer pour chaque équipement auprès du fabricant.",
+                      "This representation complements LMHI Canada’s industrial welding, metal fabrication and maintenance activities. Requirements are assessed according to vessel type, loads, dimensions and operating conditions. Specifications, availability, certifications and commercial terms are to be confirmed with the manufacturer for each item.",
+                    )}
+                  </p>
+                  <div className="text-links">
+                    <a className="text-link" href="https://www.navaltecnosud.it/fr/nos-distributeurs/" target="_blank" rel="noreferrer">
+                      {t("Voir l’annuaire officiel des distributeurs", "View the official distributor directory")}
+                    </a>
+                    <a className="text-link" href="https://www.navaltecnosud.it/" target="_blank" rel="noreferrer">
+                      {t("Découvrir Naval Tecno Sud", "Explore Naval Tecno Sud")}
+                    </a>
+                    <a className="text-link" href={href("contact")}>
+                      {t("Contacter LMHI Canada", "Contact LMHI Canada")}
+                    </a>
+                  </div>
+                </div>
+              </section>
+            )}
+
             <section className="section wrap form-layout" id="formulaire">
 
               <aside>
