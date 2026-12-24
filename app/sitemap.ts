@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 import { settings } from "@/lib/store";
 
@@ -27,43 +26,66 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let customDivisions: string[] = [];
 
   try {
-   customDivisions =
-  (await settings()).divisions?.map((division: { slug: string }) => division.slug) || [];
+    customDivisions =
+      (await settings()).divisions?.map(
+        (division: { slug: string }) => division.slug,
+      ) || [];
   } catch {
     // Les divisions personnalisées restent facultatives.
   }
 
-  const routes = [
-    ...new Set([...publicRoutes, ...customDivisions]),
-  ];
-
-  const pages: MetadataRoute.Sitemap = [
+  const routes = [...new Set([...publicRoutes, ...customDivisions])];
+  const entries: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
       changeFrequency: "weekly",
       priority: 1,
+      alternates: {
+        languages: {
+          fr: BASE_URL,
+          en: `${BASE_URL}/en`,
+          "x-default": BASE_URL,
+        },
+      },
     },
     {
       url: `${BASE_URL}/en`,
       changeFrequency: "weekly",
       priority: 1,
+      alternates: {
+        languages: {
+          fr: BASE_URL,
+          en: `${BASE_URL}/en`,
+          "x-default": BASE_URL,
+        },
+      },
     },
   ];
 
   for (const route of routes) {
-    pages.push(
+    const frenchUrl = `${BASE_URL}/${route}`;
+    const englishUrl = `${BASE_URL}/en/${route}`;
+    const languages = {
+      fr: frenchUrl,
+      en: englishUrl,
+      "x-default": frenchUrl,
+    };
+
+    entries.push(
       {
-        url: `${BASE_URL}/${route}`,
+        url: frenchUrl,
         changeFrequency: "monthly",
         priority: 0.8,
+        alternates: { languages },
       },
       {
-        url: `${BASE_URL}/en/${route}`,
+        url: englishUrl,
         changeFrequency: "monthly",
         priority: 0.8,
+        alternates: { languages },
       },
     );
   }
 
-  return pages;
+  return entries;
 }

@@ -227,12 +227,21 @@ export async function generateMetadata({
 
   const path = slug.join("/");
   const canonical = path ? `${BASE_URL}/${path}` : BASE_URL;
+  const frenchUrl =
+    route === "accueil" ? BASE_URL : `${BASE_URL}/${route}`;
+  const englishUrl =
+    route === "accueil" ? `${BASE_URL}/en` : `${BASE_URL}/en/${route}`;
 
   const metadata: Metadata = {
     title,
     description,
     alternates: {
       canonical,
+      languages: {
+        fr: frenchUrl,
+        en: englishUrl,
+        "x-default": frenchUrl,
+      },
     },
     openGraph: {
       title: `${title} | LMHI Canada`,
