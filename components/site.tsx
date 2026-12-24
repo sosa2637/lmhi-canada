@@ -1644,6 +1644,11 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
               <section className="section wrap" id="naval-tecno-sud">
                 <div className="section-head">
                   <div>
+                    <img
+                      src="https://res.cloudinary.com/mskd4bgl/image/upload/v1798095904/lmhi-canada/naval-tecno-sud-logo.png"
+                      alt="Logo Naval Tecno Sud"
+                      style={{ display: "block", width: "min(220px, 100%)", height: "auto", objectFit: "contain", marginBottom: "1.25rem" }}
+                    />
                     <p className="eyebrow">
                       {t("PARTENAIRE ÉQUIPEMENTS", "EQUIPMENT PARTNER")}
                     </p>
