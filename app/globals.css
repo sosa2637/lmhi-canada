@@ -4941,3 +4941,34 @@ textarea:focus {
     font-size: 0.88rem;
   }
 }
+
+
+/* Correctif robuste des liens et du texte Naval Tecno Sud sur mobile. */
+@media (max-width: 650px) {
+  #naval-tecno-sud .text-links {
+    display: block !important;
+    margin-top: 22px;
+  }
+
+  #naval-tecno-sud .text-links > a.text-link {
+    display: flex !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 12px;
+    padding: 10px 0 12px;
+    white-space: normal;
+    line-height: 1.55;
+  }
+
+  #naval-tecno-sud > p {
+    margin-top: 24px;
+    margin-bottom: 20px;
+    padding-inline: 2px;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  #naval-tecno-sud .process-grid {
+    margin-bottom: 22px;
+  }
+}
