@@ -174,7 +174,6 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
   const heroText = (settings[en ? "heroEn" : "heroFr"] || "").trim();
   const heroMatch = heroText.match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)$/);
   const heroTitle = heroMatch?.[1] || heroText;
-  const heroDescription = heroMatch?.[2]?.trim() || "";
 
   return (
 
@@ -533,16 +532,6 @@ export default function Site({ route, lang }: { route: string; lang: Lang }) {
                   </a>
 
                 </div>
-
-                {heroDescription && (
-
-                  <p className="hero-description">
-
-                    {heroDescription}
-
-                  </p>
-
-                )}
 
               </div>
 
